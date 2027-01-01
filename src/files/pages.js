@@ -26,8 +26,9 @@ export function createPages() {
     /** Changes when all pages are cleared, so late files of the last patient are not added to the next one. */
     get batch() { return batch; },
     on(f) { listeners.add(f); },
-    async add(name, blob, forBatch) {
-      const ready = await turned(blob, 0);
+    /** picture is a photo file or a drawn canvas. */
+    async add(name, picture, forBatch) {
+      const ready = await turned(picture, 0);
       if (forBatch !== batch) return false;
       list = [...list, { id: nextId++, name, original: ready, turn: 0, url: URL.createObjectURL(ready) }];
       tell();

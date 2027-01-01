@@ -118,7 +118,7 @@ dialog::backdrop { background: #0007; }
 dialog p { margin: 8px 0 18px; }
 
 .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; width: 100%; }
-.file { display: grid; gap: 6px; justify-items: start; align-content: start; text-align: left; padding: 20px; border-radius: 12px; }
+.file { display: grid; gap: 6px; justify-items: start; align-content: start; justify-content: start; text-align: left; padding: 20px; border-radius: 12px; }
 .file b { font-size: 20px; }
 .file span { font-weight: 400; color: var(--dim); }
 .file em { font-style: normal; background: var(--main); color: #fff; border-radius: 8px; padding: 12px 18px; margin-top: 8px; }

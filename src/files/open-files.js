@@ -47,7 +47,7 @@ async function openPdf(file, name, pages, batch, progress) {
       const viewport = page.getViewport({ scale: Math.min(4, 2200 / Math.max(one.width, one.height)) }), c = document.createElement('canvas');
       c.width = Math.ceil(viewport.width); c.height = Math.ceil(viewport.height);
       await page.render({ canvasContext: c.getContext('2d'), viewport, background: '#fff' }).promise;
-      await pages.add(`${name}, page ${i}`, await new Promise(ok => c.toBlob(ok, 'image/png')), batch);
+      await pages.add(`${name}, page ${i}`, c, batch);
       page.cleanup();
     }
   } finally { doc.destroy(); }
