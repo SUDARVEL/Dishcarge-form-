@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Discharge summary maker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<p id="hosted" class="hosted" hidden>Test copy. Use made-up patients only. Your files stay on this device and are not sent anywhere.</p>
+<header>
+  <div class="bar">
+    <b class="brand">Discharge summary maker</b>
+    <nav aria-label="Steps"><ol id="steps">
+      <li><button data-screen="upload"><i>1</i> Upload</button></li>
+      <li><button data-screen="fill"><i>2</i> Fill and check</button></li>
+      <li><button data-screen="download"><i>3</i> Download</button></li>
+    </ol></nav>
+  </div>
+  <div class="bar tools-bar" id="tools" hidden>
+    <button id="undo">Undo</button>
+    <span id="left" role="status"></span>
+    <button id="next">Next yellow item</button>
+    <span class="push"></span>
+    <button id="new">New patient</button>
+    <button id="word" class="main">Download Word</button>
+    <button id="pdf" class="main">Download PDF</button>
+  </div>
+</header>
+
+<main id="upload" class="screen">
+  <h1>Add the case sheet pages of one patient</h1>
+  <div class="two">
+    <section>
+      <div id="drop">
+        <p class="lead">Drop photos, a PDF or a zip here</p>
+        <p class="dim">or</p>
+        <span id="pick-main"></span>
+        <p class="dim">JPG, PNG, PDF and WhatsApp zip. Up to 60 pages.</p>
+      </div>
+      <p id="busy" role="status" class="busy" hidden></p>
+      <div id="problems" role="alert"></div>
+      <div class="row between"><h2 id="page-count"></h2><button id="clear-pages" class="link">Remove all pages</button></div>
+      <ul id="thumbs"></ul>
+      <button id="start" class="main large"></button>
+    </section>
+    <aside>
+      <div class="card tint"><h2>This app cannot read handwriting</h2><p>It does not read the photos for you. Look at each photo and type what you see.</p></div>
+      <div class="card"><h2>How it works</h2><ol><li>Add every page of one patient.</li><li>Type the summary beside the photos.</li><li>Check each yellow item.</li><li>Download Word or PDF. The treating doctor checks and signs it.</li></ol></div>
+      <div class="card"><h2>Your letterhead</h2><p id="letterhead-state"></p><div class="row"><span id="pick-letterhead"></span><button id="open-customise" class="link">Type it myself</button></div></div>
+      <div class="card"><h2>Patients are not saved yet</h2><p>Your work is lost when you close this page. Download the Word file before you close it.</p></div>
+    </aside>
+  </div>
+</main>
+
+<main id="fill" class="screen" hidden>
+  <div class="columns">
+    <div class="desk"><div id="paper" aria-label="Discharge summary"></div></div>
+    <aside id="side">
+      <div class="tabs" role="tablist" aria-label="Side panel">
+        <button role="tab" id="tab-photos" aria-controls="panel-photos">Photos</button>
+        <button role="tab" id="tab-customise" aria-controls="panel-customise">Customise</button>
+      </div>
+      <div id="panel-photos" role="tabpanel" aria-labelledby="tab-photos"><span id="pick-more"></span><p id="busy-side" class="busy" hidden></p><div id="problems-side"></div><div id="photo-list"></div></div>
+      <div id="panel-customise" role="tabpanel" aria-labelledby="tab-customise" hidden></div>
+    </aside>
+  </div>
+</main>
+
+<main id="download" class="screen narrow" hidden>
+  <h1>Download the summary</h1>
+  <div id="ready" class="card"></div>
+  <div class="files">
+    <button id="word-big" class="file"><b>Word file</b><span>You can still change it in Microsoft Word.</span><em>Download Word</em></button>
+    <button id="pdf-big" class="file"><b>PDF file</b><span>For printing and sharing. It cannot be changed easily.</span><em>Download PDF</em></button>
+  </div>
+  <p id="file-name" class="dim"></p>
+  <div class="card tint"><h2>Before you give it to the patient</h2><p>The treating doctor must read the whole summary, compare it with the case sheet and sign it.</p></div>
+  <button id="back-to-fill">Back to the form</button>
+</main>
+
+<div id="confirm" role="dialog" aria-label="Check this yellow item" hidden>
+  <p id="confirm-item"></p>
+  <label for="confirm-text">Correct it if needed, then save.</label>
+  <textarea id="confirm-text" rows="2"></textarea>
+  <p id="confirm-note" role="alert" hidden></p>
+  <div class="row"><button id="confirm-save" class="main">Save as confirmed</button><button id="confirm-remove">Remove</button><button id="confirm-next">Next</button><button id="confirm-close" class="link">Close</button></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<noscript>This page needs JavaScript. Open it in Chrome or Edge.</noscript>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
