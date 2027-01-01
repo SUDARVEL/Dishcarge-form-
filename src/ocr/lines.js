@@ -11,7 +11,7 @@ const clean = t => withoutBrackets(t).replace(/^[|¦_~—=]+|[|¦_~—=]+$/g, ''
 export const join = words => ({ words, text: words.map(w => w.text).join(' '), box: around(words) });
 
 export function toRows(found) {
-  const words = found.map(w => ({ ...w, text: clean(w.text) })).filter(w => w.text && /[\p{L}\p{N}+\-:]/u.test(w.text) && tall(w.box) > 4);
+  const words = found.map(w => ({ ...w, text: clean(w.text) })).filter(w => w.text && /[\p{L}\p{N}+\-:/]/u.test(w.text) && tall(w.box) > 4);
   if (!words.length) return [];
   const heights = words.map(w => tall(w.box)).sort((a, b) => a - b), usual = heights[heights.length >> 1], rows = [];
   for (const w of words.filter(x => tall(x.box) < usual * 4).sort((a, b) => mid(a.box) - mid(b.box))) {

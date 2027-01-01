@@ -14,7 +14,7 @@ async function fillMadeUpPatient(page) {
 }
 
 test('upload, fill, confirm, undo and download both files', async ({ app }) => {
-  await expect(app.getByText('This app cannot read handwriting')).toBeVisible();
+  await expect(app.getByText('Handwriting cannot be read')).toBeVisible();
   await expect(app.locator('#hosted')).toBeHidden();
   await app.locator('#files').setInputFiles([
     file('page1.jpg', await photo(app)), file('lab.pdf', await pdf(2)),
@@ -26,9 +26,10 @@ test('upload, fill, confirm, undo and download both files', async ({ app }) => {
   const dark = await app.locator('#thumbs img').nth(1).evaluate(async i => { await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data.filter((v, k) => k % 4 === 0 && v < 100).length; });
   expect(dark).toBeGreaterThan(100);
 
-  await app.getByRole('button', { name: 'Next: fill the form' }).click();
+  await app.getByRole('button', { name: 'Fill the form by hand' }).click();
   await expect(app.locator('#steps [aria-current]')).toContainText('Fill and check');
-  await expect(app.locator('#photo-list img')).toHaveCount(5);
+  await expect(app.locator('#page-now')).toHaveText('Page 1 of 5');
+  await app.locator('#page-after').click(); await expect(app.locator('#page-now')).toHaveText('Page 2 of 5');
   await fillMadeUpPatient(app);
   await expect(app.locator('#left')).toHaveText('3 to confirm'); // allergy, lab value, condition
 
@@ -76,13 +77,13 @@ test('problem files get a clear message and good files still open', async ({ app
   const heic = Buffer.from('\0\0\0\x18ftypheic\0\0\0\0mif1heic', 'latin1');
   await app.locator('#files').setInputFiles([
     file('iphone.heic', heic), file('renamed.jpg', heic), file('locked.pdf', await pdf(1, { userPassword: 'made-up' })), file('broken.pdf', Buffer.from('%PDF-1.4 nothing')),
-    file('broken.jpg', Buffer.from('\xff\xd8\xff\xe0 nothing', 'latin1')), file('notes.txt', Buffer.from('hello')), file('empty.jpg', Buffer.alloc(0)), file('old.docx', await zip({ a: 'b' })), file('nothing.zip', await zip({ 'a.txt': 'b' })),
+    file('broken.jpg', Buffer.from('\xff\xd8\xff\xe0 nothing', 'latin1')), file('notes.txt', Buffer.from('hello')), file('empty.jpg', Buffer.alloc(0)), file('nothing.zip', await zip({ 'a.txt': 'b' })),
     file('mixed.zip', await zip({ 'x.heic': heic, 'ok.jpg': await photo(app) })), file('good.jpg', await photo(app)),
   ]);
   await expect(app.locator('#page-count')).toHaveText('2 pages ready');
   const problems = app.locator('#problems li');
-  await expect(problems).toHaveCount(10);
-  for (const [name, text] of [['iphone.heic', 'HEIC'], ['renamed.jpg', 'HEIC'], ['locked.pdf', 'password'], ['broken.pdf', 'could not be opened'], ['broken.jpg', 'could not be opened'], ['notes.txt', 'cannot be used'], ['empty.jpg', 'could not be opened'], ['old.docx', 'Word file'], ['nothing.zip', 'no photos'], ['x.heic', 'HEIC']]) await expect(problems.filter({ hasText: name })).toContainText(text);
+  await expect(problems).toHaveCount(9);
+  for (const [name, text] of [['iphone.heic', 'HEIC'], ['renamed.jpg', 'HEIC'], ['locked.pdf', 'password'], ['broken.pdf', 'could not be opened'], ['broken.jpg', 'could not be opened'], ['notes.txt', 'cannot be used'], ['empty.jpg', 'could not be opened'], ['nothing.zip', 'no photos'], ['x.heic', 'HEIC']]) await expect(problems.filter({ hasText: name })).toContainText(text);
 });
 
 test('20 pages, a sideways photo, the 60 page limit and remove all', async ({ app }) => {
@@ -102,7 +103,7 @@ test('20 pages, a sideways photo, the 60 page limit and remove all', async ({ ap
 });
 
 test('an empty patient, seven lab dates, a very long course and odd characters', async ({ app }) => {
-  await app.getByRole('button', { name: 'Start without photos' }).click();
+  await app.getByRole('button', { name: 'Fill the form by hand' }).click();
   const empty = await save(app, 'Download Word'); expect(empty.name).toBe('Discharge_Summary_Patient.docx');
   expect((await readWord(empty.data)).header).toBe(DRAFT);
   expect((await readPdf((await save(app, 'Download PDF')).data))[0]).toContain(DRAFT);
@@ -144,12 +145,12 @@ test('the letterhead is copied from a Word file, remembered, and holds no patien
   await expect(app.locator('.letterhead')).toHaveCount(0);
   await app.locator('#steps').getByRole('button', { name: 'Upload' }).click();
   await app.locator('#letterhead-file').setInputFiles(file('old.docx', old.data));
-  await expect(app.locator('#letterhead-state')).toHaveText('Using: SAMPLE GENERAL HOSPITAL');
+  await expect(app.locator('#letterhead-state')).toHaveText('Using the format of: SAMPLE GENERAL HOSPITAL');
   const kept = await app.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
   expect(kept).toContain('AMBULANCE: 1, CASUALTY: 2'); expect(kept).not.toContain('MADEUP');
   app.on('dialog', d => d.accept()); await app.reload();
-  await expect(app.locator('#letterhead-state')).toHaveText('Using: SAMPLE GENERAL HOSPITAL');
-  await app.getByRole('button', { name: 'Start without photos' }).click();
+  await expect(app.locator('#letterhead-state')).toHaveText('Using the format of: SAMPLE GENERAL HOSPITAL');
+  await app.getByRole('button', { name: 'Fill the form by hand' }).click();
   await expect(app.locator('.letterhead img')).toHaveCount(2); await expect(app.locator('.footer')).toHaveText('(FOR EMERGENCY CALL 3)');
   await expect(at(app, 'patient.name')).toHaveText('');
   await app.locator('#tab-customise').click(); await app.locator('#panel-customise input[accept=".docx"]').setInputFiles(file('bad.docx', Buffer.from('nope')));
@@ -157,7 +158,7 @@ test('the letterhead is copied from a Word file, remembered, and holds no patien
 });
 
 test('keyboard typing, new patient and the warning before closing', async ({ app }) => {
-  await app.getByRole('button', { name: 'Start without photos' }).click();
+  await app.getByRole('button', { name: 'Fill the form by hand' }).click();
   await expect(at(app, 'patient.ip')).toBeFocused();
   await app.keyboard.type('IP-1'); await app.keyboard.press('Enter'); await app.keyboard.type('U-1'); await app.keyboard.press('Tab'); await app.keyboard.type('TEST [ONE');
   await expect(at(app, 'patient.uhid')).toHaveText('U-1');
@@ -168,5 +169,5 @@ test('keyboard typing, new patient and the warning before closing', async ({ app
   await app.locator('#new').click(); await app.getByRole('button', { name: 'Cancel' }).click(); await expect(at(app, 'patient.ip')).toHaveText('IP-1');
   await app.locator('#new').click(); await app.getByRole('button', { name: 'Yes, clear it' }).click();
   await expect(app.locator('#upload')).toBeVisible(); await expect(app.locator('#tools')).toBeHidden();
-  await app.getByRole('button', { name: 'Start without photos' }).click(); await expect(at(app, 'patient.ip')).toHaveText(''); await expect(app.locator('#undo')).toBeDisabled();
+  await app.getByRole('button', { name: 'Fill the form by hand' }).click(); await expect(at(app, 'patient.ip')).toHaveText(''); await expect(app.locator('#undo')).toBeDisabled();
 });

@@ -2,7 +2,11 @@
 
 Turns one patient's case sheet pages into a discharge summary in Word and PDF. It is one file, `dist/index.html`. It works with no internet: nothing is sent anywhere, and the page blocks all network requests.
 
-**Now ready: Phase 1.** Open photos, PDF or zip, type the summary, check yellow items, download both files. The app does not read photos, and it does not save patients yet.
+**Now ready:** add the pages, add one old summary in Word as the reference template, and press "Make the summary". The app reads printed pages and fills a draft. Everything it reads is yellow until a person confirms it. It cannot read handwriting, it never fills medicines to take at home, and it does not save patients yet.
+
+Each number, name and hospital medicine is read three times. When the readings do not agree, the app writes "unclear" instead of a guess. The text reader is Tesseract (Apache 2.0 licence), packed inside the page.
+
+`src/store/lists.js`, `src/editor/grid-paste.js` and the phrase, template and drug lists in `src/data/` are the start of the next step and are not used yet.
 
 Use made-up patients only in tests, screenshots and the test link. Keep your own photos in `private/`, which is never committed.
 
