@@ -10,7 +10,8 @@ export const APP = pathToFileURL(fileURLToPath(new URL('../../dist/index.html', 
 export const test = base.extend({
   app: async ({ page, context }, use) => {
     const requests = [], errors = [];
-    context.on('request', r => { if (!/^(blob|data):/.test(r.url()) && r.url() !== APP) requests.push(r.url()); });
+    // Only our page: Edge loads its own edge:// download pop-up in the same window.
+    page.on('request', r => { if (!/^(blob|data):/.test(r.url()) && r.url() !== APP) requests.push(r.url()); });
     page.on('websocket', w => requests.push(w.url()));
     page.on('pageerror', e => errors.push(String(e)));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
