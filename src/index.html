@@ -31,25 +31,29 @@
 </header>
 
 <main id="upload" class="screen">
-  <h1>Add the case sheet pages of one patient</h1>
+  <h1>Make a discharge summary</h1>
   <div class="two">
     <section>
+      <h2 class="step"><i>1</i> Add photos of the case sheet</h2>
       <div id="drop">
         <p class="lead">Drop photos, a PDF or a zip here</p>
-        <p class="dim">or</p>
         <span id="pick-main"></span>
-        <p class="dim">JPG, PNG, PDF and WhatsApp zip. Up to 60 pages.</p>
+        <p class="dim">All pages of one patient. JPG, PNG, PDF and WhatsApp zip. Up to 60 pages.</p>
       </div>
       <p id="busy" role="status" class="busy" hidden></p>
       <div id="problems" role="alert"></div>
-      <div class="row between"><h2 id="page-count"></h2><button id="clear-pages" class="link">Remove all pages</button></div>
+      <div class="row between"><b id="page-count"></b><button id="clear-pages" class="link">Remove all pages</button></div>
       <ul id="thumbs"></ul>
-      <button id="start" class="main large"></button>
+      <h2 class="step"><i>2</i> Add your reference template</h2>
+      <div class="card"><p id="letterhead-state"></p><div class="row"><span id="pick-letterhead"></span><button id="open-customise" class="link">Change it by hand</button></div></div>
+      <h2 class="step"><i>3</i> Make the summary</h2>
+      <div id="reading" class="card tint" hidden><p id="reading-text" role="status"></p><progress id="reading-bar" aria-label="Pages read"></progress><button id="stop">Stop reading</button></div>
+      <div class="row"><button id="make" class="main large">Make the summary</button><button id="start" class="link">Fill the form by hand</button></div>
     </section>
     <aside>
-      <div class="card tint"><h2>This app cannot read handwriting</h2><p>It does not read the photos for you. Look at each photo and type what you see.</p></div>
-      <div class="card"><h2>How it works</h2><ol><li>Add every page of one patient.</li><li>Type the summary beside the photos.</li><li>Check each yellow item.</li><li>Download Word or PDF. The treating doctor checks and signs it.</li></ol></div>
-      <div class="card"><h2>Your letterhead</h2><p id="letterhead-state"></p><div class="row"><span id="pick-letterhead"></span><button id="open-customise" class="link">Type it myself</button></div></div>
+      <div class="card tint"><h2>Handwriting cannot be read</h2><p>The app reads printed pages only, such as lab reports and typed forms. For handwritten pages, look at the photo and type what you see.</p></div>
+      <div class="card"><h2>Everything it reads is yellow</h2><p>Compare each yellow item with the photo, then confirm it. Until then, every page of the file says DRAFT.</p></div>
+      <div class="card"><h2>Medicines to take at home</h2><p>The app never fills these. A person must type them from the doctor's order.</p></div>
       <div class="card"><h2>Patients are not saved yet</h2><p>Your work is lost when you close this page. Download the Word file before you close it.</p></div>
     </aside>
   </div>
@@ -57,15 +61,22 @@
 
 <main id="fill" class="screen" hidden>
   <div class="columns">
-    <div class="desk"><div id="paper" aria-label="Discharge summary"></div></div>
     <aside id="side">
       <div class="tabs" role="tablist" aria-label="Side panel">
         <button role="tab" id="tab-photos" aria-controls="panel-photos">Photos</button>
         <button role="tab" id="tab-customise" aria-controls="panel-customise">Customise</button>
       </div>
-      <div id="panel-photos" role="tabpanel" aria-labelledby="tab-photos"><span id="pick-more"></span><p id="busy-side" class="busy" hidden></p><div id="problems-side"></div><div id="photo-list"></div></div>
+      <div id="panel-photos" role="tabpanel" aria-labelledby="tab-photos">
+        <p id="no-photos">No photos yet. Go to step 1, Upload, to add pages.</p>
+        <div id="viewer" hidden>
+          <div class="row between"><button id="page-before">Previous</button><b id="page-now" role="status"></b><button id="page-after">Next page</button></div>
+          <div id="stage" tabindex="0" role="group" aria-label="Photo of the page. Arrow keys move it, plus and minus change the size."></div>
+          <div class="row"><button id="zoom-out" class="icon" aria-label="Smaller">−</button><span id="zoom-level"></span><button id="zoom-in" class="icon" aria-label="Larger">+</button><button id="zoom-fit">Fit</button><button id="page-turn">Turn</button></div>
+        </div>
+      </div>
       <div id="panel-customise" role="tabpanel" aria-labelledby="tab-customise" hidden></div>
     </aside>
+    <div class="desk"><div id="report" role="status" hidden></div><div id="paper" aria-label="Discharge summary"></div></div>
   </div>
 </main>
 
@@ -83,6 +94,7 @@
 
 <div id="confirm" role="dialog" aria-label="Check this yellow item" hidden>
   <p id="confirm-item"></p>
+  <div id="confirm-photo" hidden></div>
   <label for="confirm-text">Correct it if needed, then save.</label>
   <textarea id="confirm-text" rows="2"></textarea>
   <p id="confirm-note" role="alert" hidden></p>

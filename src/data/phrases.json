@@ -1,0 +1,54 @@
+{
+  "complaints": [
+    "C/O ______ x ______ DAYS",
+    "NO H/O FEVER, COUGH, COLD",
+    "NO H/O CHEST PAIN, BREATHLESSNESS, PALPITATIONS",
+    "NO H/O VOMITING, LOOSE STOOLS, ABDOMINAL PAIN"
+  ],
+  "past": [
+    "NOT A K/C/O DM, HTN, CAD, CKD, TB, ASTHMA, SEIZURE DISORDER",
+    "K/C/O ______ x ______ YEARS, ON ______",
+    "NO PREVIOUS SURGERY"
+  ],
+  "personal": [
+    "MIXED DIET",
+    "NORMAL BOWEL AND BLADDER HABITS",
+    "NON SMOKER, NON ALCOHOLIC"
+  ],
+  "family": [
+    "NO SIGNIFICANT FAMILY HISTORY"
+  ],
+  "general": [
+    "PATIENT IS CONSCIOUS, ORIENTED",
+    "NO PALLOR, ICTERUS, CYANOSIS, CLUBBING, LYMPHADENOPATHY, EDEMA",
+    "BP: ______ MMHG, PR: ______ /MIN, RR: ______ /MIN, SPO2: ______ %, TEMP: ______",
+    "HEIGHT: ______ CM, WEIGHT: ______ KG, BMI: ______"
+  ],
+  "systemic": [
+    "CVS: S1, S2 HEARD, NO MURMUR",
+    "RS: B/L AIR ENTRY EQUAL, NVBS",
+    "P/A: SOFT, NON TENDER, NO ORGANOMEGALY",
+    "CNS: NO FOCAL NEUROLOGICAL DEFICIT"
+  ],
+  "other": [
+    "ECG: ______",
+    "CHEST X-RAY: ______",
+    "USG ABDOMEN: ______",
+    "2D ECHO: ______"
+  ],
+  "course": [
+    "CONDITION AT DISCHARGE: ______"
+  ],
+  "selfcare": [
+    "TAKE MEDICINES REGULARLY AS ADVISED",
+    "DO NOT STOP ANY MEDICINE WITHOUT ASKING THE DOCTOR",
+    "COME FOR REVIEW ON THE GIVEN DATE"
+  ],
+  "emergency": [
+    "HIGH FEVER",
+    "BREATHLESSNESS",
+    "CHEST PAIN",
+    "GIDDINESS",
+    "REPEATED VOMITING"
+  ]
+}

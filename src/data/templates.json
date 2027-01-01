@@ -1,0 +1,255 @@
+[
+  {
+    "id": "dengue",
+    "name": "Dengue",
+    "lines": {
+      "complaints": [
+        "FEVER: ______",
+        "BODY PAIN / HEADACHE: ______",
+        "BLEEDING OR RASH: ______",
+        "ABDOMINAL PAIN / VOMITING: ______"
+      ],
+      "general": [
+        "BP: ______ MMHG, PR: ______ /MIN",
+        "LOWEST PLATELET COUNT AND DATE: ______"
+      ],
+      "other": [
+        "DENGUE NS1 / IGM / IGG: ______",
+        "USG ABDOMEN / CHEST: ______"
+      ],
+      "course": [
+        "DAY OF ILLNESS AT ADMISSION: ______",
+        "CONDITION AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "DRINK FLUIDS OFTEN, AS ADVISED BY THE DOCTOR",
+        "TAKE REST",
+        "AVOID PAINKILLERS UNLESS THE DOCTOR ADVISED THEM",
+        "USE MOSQUITO NETS AND REMOVE STANDING WATER AT HOME",
+        "REPEAT THE BLOOD TEST ON THE DATE ADVISED"
+      ],
+      "emergency": [
+        "BLEEDING FROM ANY SITE, SEVERE ABDOMINAL PAIN, REPEATED VOMITING, BLACK STOOLS, GIDDINESS, COLD HANDS AND FEET, LESS URINE"
+      ]
+    }
+  },
+  {
+    "id": "fever",
+    "name": "Acute fever",
+    "lines": {
+      "complaints": [
+        "FEVER: ______",
+        "CHILLS / RIGORS: ______",
+        "COUGH / COLD / SORE THROAT: ______",
+        "BURNING URINE / LOOSE STOOLS: ______",
+        "TRAVEL OR SICK CONTACT: ______"
+      ],
+      "general": [
+        "TEMPERATURE AT ADMISSION: ______",
+        "LAST DAY WITH FEVER: ______"
+      ],
+      "other": [
+        "MALARIA SMEAR / CARD TEST: ______",
+        "WIDAL / TYPHOID TEST: ______",
+        "BLOOD / URINE CULTURE: ______",
+        "CHEST X-RAY: ______"
+      ],
+      "course": [
+        "CAUSE OF FEVER: ______",
+        "CONDITION AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "TAKE REST AND ENOUGH FLUIDS",
+        "CHECK THE TEMPERATURE IF YOU FEEL FEVERISH",
+        "DRINK BOILED AND COOLED WATER",
+        "COMPLETE THE MEDICINES AS ADVISED"
+      ],
+      "emergency": [
+        "FEVER COMING BACK, BREATHLESSNESS, CONFUSION, FITS, REPEATED VOMITING, LESS URINE"
+      ]
+    }
+  },
+  {
+    "id": "seizure",
+    "name": "Seizure",
+    "lines": {
+      "complaints": [
+        "SEIZURE - DATE, TYPE AND HOW LONG: ______",
+        "NUMBER OF EPISODES: ______",
+        "TONGUE BITE / PASSED URINE / INJURY: ______",
+        "TRIGGER (MISSED MEDICINE, FEVER, ALCOHOL, NO SLEEP): ______"
+      ],
+      "past": [
+        "EARLIER SEIZURES: ______",
+        "HEAD INJURY / STROKE: ______"
+      ],
+      "systemic": [
+        "CNS: ______"
+      ],
+      "other": [
+        "CT / MRI BRAIN: ______",
+        "EEG: ______"
+      ],
+      "course": [
+        "LAST SEIZURE ON: ______",
+        "NEUROLOGY OPINION: ______",
+        "CONDITION AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "DO NOT MISS OR STOP THE SEIZURE MEDICINES",
+        "SLEEP WELL AND AVOID ALCOHOL",
+        "DO NOT DRIVE, SWIM, CLIMB HEIGHTS OR WORK NEAR FIRE OR MACHINES UNTIL THE DOCTOR ALLOWS IT",
+        "DURING A FIT: TURN THE PERSON TO ONE SIDE AND PUT NOTHING IN THE MOUTH"
+      ],
+      "emergency": [
+        "A FIT LASTING MORE THAN 5 MINUTES, REPEATED FITS, NOT WAKING UP AFTER A FIT, HEAD INJURY, BREATHING DIFFICULTY"
+      ]
+    }
+  },
+  {
+    "id": "stroke",
+    "name": "Stroke",
+    "lines": {
+      "complaints": [
+        "WEAKNESS - SIDE AND TIME IT STARTED: ______",
+        "SPEECH / FACE / VISION CHANGE: ______",
+        "HEADACHE / VOMITING / FITS: ______"
+      ],
+      "past": [
+        "HTN / DM / HEART DISEASE / EARLIER STROKE: ______"
+      ],
+      "personal": [
+        "SMOKING / ALCOHOL: ______"
+      ],
+      "systemic": [
+        "CNS - POWER, SPEECH, SWALLOWING: ______"
+      ],
+      "other": [
+        "CT / MRI BRAIN: ______",
+        "ECG / 2D ECHO: ______",
+        "CAROTID DOPPLER: ______"
+      ],
+      "course": [
+        "NEUROLOGY OPINION: ______",
+        "PHYSIOTHERAPY: ______",
+        "POWER AND SWALLOWING AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "DO PHYSIOTHERAPY AS TAUGHT",
+        "CHANGE POSITION OFTEN AND LOOK FOR PRESSURE SORES",
+        "GIVE FOOD IN THE SITTING POSITION, AS ADVISED",
+        "CHECK BP REGULARLY",
+        "AVOID SMOKING AND ALCOHOL",
+        "PREVENT FALLS AT HOME"
+      ],
+      "emergency": [
+        "NEW WEAKNESS, FACE DROOPING, SPEECH DIFFICULTY, SEVERE HEADACHE, FITS, DROWSINESS, CHOKING"
+      ]
+    }
+  },
+  {
+    "id": "diabetes",
+    "name": "Type 2 diabetes",
+    "lines": {
+      "complaints": [
+        "THIRST / FREQUENT URINE / WEIGHT LOSS: ______",
+        "LOW SUGAR EPISODES: ______"
+      ],
+      "past": [
+        "DIABETES SINCE: ______",
+        "REGULAR DIABETES TREATMENT: ______",
+        "EYE / KIDNEY / NERVE PROBLEMS: ______"
+      ],
+      "local": [
+        "FOOT EXAMINATION: ______"
+      ],
+      "other": [
+        "URINE KETONE / ALBUMIN: ______",
+        "EYE EXAMINATION (FUNDUS): ______"
+      ],
+      "course": [
+        "SUGAR CONTROL DURING STAY: ______",
+        "DIET ADVICE GIVEN BY: ______",
+        "CONDITION AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "FOLLOW THE DIABETIC DIET AS ADVISED",
+        "CHECK BLOOD SUGAR AS ADVISED AND WRITE IT DOWN",
+        "LOOK AT YOUR FEET EVERY DAY AND DO NOT WALK BAREFOOT",
+        "DO NOT SKIP MEALS AFTER TAKING DIABETES MEDICINE",
+        "KEEP SUGAR OR SWEETS WITH YOU FOR LOW SUGAR"
+      ],
+      "emergency": [
+        "SWEATING, SHAKING OR CONFUSION, VERY HIGH OR VERY LOW SUGAR, REPEATED VOMITING, FAST BREATHING, DROWSINESS, FOOT WOUND"
+      ]
+    }
+  },
+  {
+    "id": "hypertension",
+    "name": "Hypertension",
+    "lines": {
+      "complaints": [
+        "HEADACHE / GIDDINESS: ______",
+        "CHEST PAIN / BREATHLESSNESS: ______",
+        "VISION CHANGE: ______"
+      ],
+      "past": [
+        "HYPERTENSION SINCE: ______",
+        "REGULAR BP TREATMENT: ______"
+      ],
+      "general": [
+        "BP AT ADMISSION: ______",
+        "BP AT DISCHARGE: ______"
+      ],
+      "other": [
+        "ECG / 2D ECHO: ______",
+        "EYE EXAMINATION (FUNDUS): ______"
+      ],
+      "course": [
+        "BP CONTROL DURING STAY: ______",
+        "CONDITION AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "EAT LESS SALT",
+        "CHECK BP AS ADVISED AND WRITE IT DOWN",
+        "DO NOT STOP BP MEDICINES WHEN YOU FEEL WELL",
+        "AVOID SMOKING AND ALCOHOL",
+        "EXERCISE AS ADVISED BY THE DOCTOR"
+      ],
+      "emergency": [
+        "SEVERE HEADACHE, CHEST PAIN, BREATHLESSNESS, WEAKNESS OF ONE SIDE, SPEECH DIFFICULTY, BLURRED VISION, FAINTING"
+      ]
+    }
+  },
+  {
+    "id": "poisoning",
+    "name": "Poisoning",
+    "lines": {
+      "complaints": [
+        "SUBSTANCE AND AMOUNT: ______",
+        "DATE AND TIME: ______",
+        "HOW IT HAPPENED: ______",
+        "FIRST TREATMENT ELSEWHERE: ______"
+      ],
+      "past": [
+        "EARLIER MENTAL HEALTH TREATMENT: ______"
+      ],
+      "general": [
+        "CONSCIOUS LEVEL AND PUPILS AT ADMISSION: ______"
+      ],
+      "course": [
+        "MLC STATUS: ______",
+        "PSYCHIATRY OPINION: ______",
+        "CONDITION AT DISCHARGE: ______"
+      ],
+      "selfcare": [
+        "A FAMILY MEMBER SHOULD STAY WITH THE PATIENT, AS ADVISED",
+        "KEEP MEDICINES, PESTICIDES AND CHEMICALS LOCKED AWAY",
+        "GO FOR THE PSYCHIATRY REVIEW ON THE GIVEN DATE"
+      ],
+      "emergency": [
+        "BREATHING DIFFICULTY, DROWSINESS, FITS, REPEATED VOMITING, THOUGHTS OF SELF HARM"
+      ]
+    }
+  }
+]

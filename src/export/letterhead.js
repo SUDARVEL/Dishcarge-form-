@@ -2,6 +2,7 @@
 import JSZip from 'jszip';
 import { safeText } from '../state.js';
 import { logoPng } from './images.js';
+import { headingOf } from '../headings.js';
 
 export class LetterheadError extends Error {}
 const PATIENT_LINE = /\b(patient|name|ip\s*no|uhid|gender|age\s*[:/]|admit|diagnosis)\b/i;
@@ -28,6 +29,27 @@ export function readContact(lines) {
   return out;
 }
 
+/** The headings of an old summary in their order: [{ id, title }]. Only the heading words are copied, never the text after them. */
+export function readHeadings(lines) {
+  const out = [];
+  for (const line of lines) {
+    const h = headingOf(line);
+    if (!h || (h.rest && !h.all.includes(':'))) continue;
+    const id = h.id === 'home' ? (/^advice/i.test(h.title) ? 'advice' : 'medication') : h.id;
+    if (['stop', 'allergy'].includes(id) || out.some(x => x.id === id)) continue;
+    out.push({ id, title: h.title + (h.all.includes(':') && id !== 'diagnosis' ? ':' : '') });
+  }
+  return out.length < 3 ? [] : out; // fewer than three is not a summary
+}
+/** Puts the sections in the order and with the headings of the template. Sections it does not have stay behind their old neighbour. */
+export function useHeadings(sections, found) {
+  const known = found.filter(f => sections.some(s => s.id === f.id));
+  if (!known.length) return sections;
+  const out = known.map(f => ({ ...sections.find(s => s.id === f.id), title: f.title, on: true }));
+  sections.forEach((s, i) => { if (!out.some(x => x.id === s.id)) out.splice(i ? out.findIndex(x => x.id === sections[i - 1].id) + 1 : 0, 0, s); });
+  return out;
+}
+
 async function readPart(zip, name) {
   const xml = await zip.file(name)?.async('string');
   if (!xml) return null;
@@ -43,7 +65,7 @@ async function readPart(zip, name) {
   return { lines, pictures };
 }
 
-/** Gives { found: {...settings}, notes: [what could not be copied] } */
+/** Gives { found: {...settings}, headings, notes: [what could not be copied] } */
 export async function readLetterhead(file) {
   let zip;
   try { zip = await JSZip.loadAsync(file); } catch { throw new LetterheadError('This is not a Word .docx file. In Word, open it, choose Save As, and pick "Word Document (.docx)".'); }
@@ -63,5 +85,5 @@ export async function readLetterhead(file) {
   if (!found.hospital && !logos.length) throw new LetterheadError('No hospital name was found at the top of that file. Type it in Customise instead.');
   if (logos.length) { found.logoL = logos[0]; found.logoR = logos[1] ?? ''; }
   if (!found.contact) notes.push('No emergency numbers were found. Add them in Customise.');
-  return { found, notes: [...new Set(notes)] };
+  return { found, headings: readHeadings(body.lines), notes: [...new Set(notes)] };
 }

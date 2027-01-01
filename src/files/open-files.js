@@ -14,7 +14,7 @@ const SAY = {
   pdfPassword: 'This PDF has a password. Open it with the password, print it to a new PDF, then add the new one.',
   zipPassword: 'This zip has a password. Unzip it on your computer, then add the photos.',
   emptyZip: 'There are no photos or PDF files in this zip.',
-  word: 'This is a Word file, not a case sheet page. To copy your hospital name and logos from it, use "Copy from my Word file".',
+  word: 'This is a Word file, not a case sheet page. To use it as your format, save it as .docx and add it as the reference template.',
   broken: 'This file could not be opened. It may be damaged. Try taking the photo again.',
   other: 'This kind of file cannot be used. Add a photo (JPG or PNG), a PDF or a zip.',
   full: `Only ${PAGE_LIMIT} pages fit. Some pages were left out.`,

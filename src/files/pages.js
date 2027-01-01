@@ -30,18 +30,22 @@ export function createPages() {
     async add(name, picture, forBatch) {
       const ready = await turned(picture, 0);
       if (forBatch !== batch) return false;
-      list = [...list, { id: nextId++, name, original: ready, turn: 0, url: URL.createObjectURL(ready) }];
+      list = [...list, { id: nextId++, name, original: ready, ready, turn: 0, kind: '', read: null, url: URL.createObjectURL(ready) }];
       tell();
       return true;
     },
     async turn(id) {
       const p = list.find(x => x.id === id);
       if (!p) return;
-      const want = p.turn = (p.turn + 90) % 360, url = URL.createObjectURL(await turned(p.original, want));
+      const want = p.turn = (p.turn + 90) % 360, next = await turned(p.original, want), url = URL.createObjectURL(next);
       if (p.turn !== want || !list.includes(p)) { URL.revokeObjectURL(url); return; }
-      URL.revokeObjectURL(p.url); p.url = url;
+      URL.revokeObjectURL(p.url); p.url = url; p.ready = next;
+      p.read = null; // turned pages are read again
       tell();
     },
+    /** kind: '' lets the app decide, or 'printed', 'mixed', 'handwritten'. */
+    mark(id, kind) { const p = list.find(x => x.id === id); if (!p) return; p.kind = kind; p.read = null; tell(); },
+    changed: tell,
     remove(id) { const p = list.find(x => x.id === id); if (!p) return; URL.revokeObjectURL(p.url); list = list.filter(x => x !== p); tell(); },
     clear() { list.forEach(p => URL.revokeObjectURL(p.url)); list = []; batch++; tell(); },
   };

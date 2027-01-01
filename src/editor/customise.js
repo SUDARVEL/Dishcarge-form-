@@ -2,7 +2,7 @@
 import { $, h, filePicker, toast, ask } from '../dom.js';
 import { logoPng } from '../export/images.js';
 import { newSettings, saveSettings } from '../store/settings.js';
-import { readLetterhead, LetterheadError } from '../export/letterhead.js';
+import { readLetterhead, useHeadings, LetterheadError } from '../export/letterhead.js';
 import { safeText } from '../state.js';
 
 /** holder.settings is the live settings object. onchange runs after each change. */
@@ -15,10 +15,11 @@ export function createCustomise(holder, onchange) {
   }
   async function copyFrom([file]) {
     try {
-      const { found, notes } = await readLetterhead(file);
+      const { found, headings, notes } = await readLetterhead(file);
       Object.assign(C(), found);
+      C().sections = useHeadings(C().sections, headings);
       changed(true);
-      toast(['Letterhead copied. Please check the name, address and phone.', ...notes].join(' '), 9000);
+      toast([`Template added: ${headings.length ? `letterhead and ${headings.length} headings` : 'letterhead only. Its headings were not found, so the usual ones are used'}. Patient details were not copied.`, ...notes].join(' '), 9000);
     } catch (e) {
       if (!(e instanceof LetterheadError)) console.error(e);
       toast(e instanceof LetterheadError ? e.message : 'That file could not be opened. Open it in Word, save it again as .docx, then try again.', 9000);
@@ -49,10 +50,10 @@ export function createCustomise(holder, onchange) {
     holder.settings = newSettings(); changed(true);
   }
   function draw() {
-    const where = C().hospital ? `Using: ${C().hospital}` : 'Not set yet. Pick one old summary in Word. The logos, hospital name and phone numbers are copied. You do this once.';
+    const where = C().hospital ? `Using the format of: ${C().hospital}` : 'Pick one old discharge summary in Word. The app copies its letterhead, headings and their order. It does not copy the patient. You do this once.';
     $('letterhead-state').textContent = where;
     $('panel-customise').replaceChildren(
-      h('h2', {}, 'Letterhead'), filePicker('Copy from my Word file', copyFrom, { accept: '.docx' }),
+      h('h2', {}, 'Letterhead'), filePicker('Add a reference template', copyFrom, { accept: '.docx' }),
       input('hospital', 'Hospital name'), input('address', 'Address'), input('phone', 'Phone line'), logo('logoL', 'left logo'), logo('logoR', 'right logo'),
       input('contact', 'Emergency contact numbers'), input('footer', 'Last line of the page'),
       h('h2', {}, 'Sections'), h('p', { class: 'dim' }, 'Tick to show. Type to rename. Use the arrows to move.'), C().sections.map(sectionRow).reduce((a, x) => (a.append(x), a), h('div')),

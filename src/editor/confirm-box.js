@@ -1,5 +1,5 @@
 // The small box for checking one yellow item.
-import { $, toast } from '../dom.js';
+import { $, h, toast } from '../dom.js';
 import { tokens, withoutBrackets } from '../layout.js';
 import { getAt, setAt, safeText } from '../state.js';
 
@@ -7,9 +7,23 @@ const marks = () => [...document.querySelectorAll('#paper mark')];
 // "[14,900 - overwritten]" is offered as "14,900". The reason is dropped, the value is never changed.
 const offer = t => withoutBrackets(t).replace(/(^|\s*[-–;,]\s*|\s+)(please )?(confirm|verify|overwritten|unclear|recheck|to confirm)\b.*$/is, '').trim();
 
-export function createConfirmBox(store, redraw) {
+/** seen(path, text) gives where the text was read on a photo, or null. */
+export function createConfirmBox(store, redraw, { seen = () => null, openPage = () => {}, follow = () => {} } = {}) {
   const box = $('confirm'), text = $('confirm-text'), note = $('confirm-note');
   let at = null; // { path, index, place }
+
+  async function showPhoto(spot) {
+    const pane = $('confirm-photo'), mine = at;
+    pane.hidden = !spot; pane.replaceChildren();
+    if (!spot) return;
+    follow(spot.page);
+    const [x0, y0, x1, y1] = spot.box, tall = y1 - y0, pad = Math.min(tall, 40) * 0.7, bm = await createImageBitmap(spot.picture);
+    if (at !== mine) { bm.close(); return; }
+    const x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad), w = Math.min(bm.width, x1 + pad) - x, H = Math.min(bm.height, y1 + pad) - y, c = h('canvas', { role: 'img', 'aria-label': `This part of page ${spot.number}` });
+    c.width = w; c.height = H; c.getContext('2d').drawImage(bm, x, y, w, H, 0, 0, w, H); bm.close();
+    c.style.width = `${Math.max(w * 0.5, Math.min(w, pane.clientWidth - 4))}px`;
+    pane.append(h('div', { class: 'cut', tabindex: '0' }, c), h('button', { class: 'link', onclick: () => openPage(spot.page) }, `Show page ${spot.number}`));
+  }
 
   function close() { at = null; box.hidden = true; marks().forEach(m => m.classList.remove('on')); }
   function openAt(place) {
@@ -21,7 +35,8 @@ export function createConfirmBox(store, redraw) {
     const index = [...el.querySelectorAll('mark')].indexOf(all[n]);
     at = { path: el.dataset.path.split('.'), index, place: n, full: el.textContent };
     text.value = offer(all[n].textContent);
-    $('confirm-item').textContent = `${el.getAttribute('aria-label')}: ${withoutBrackets(all[n].textContent)}`;
+    showPhoto(seen(at.path, all[n].textContent));
+    $('confirm-item').textContent = withoutBrackets(`${el.getAttribute('aria-label')}: ${all[n].textContent}`);
     note.hidden = true; box.hidden = false;
     text.focus(); text.select(); // leaving a field redraws it, so find the mark again
     const m = marks()[n];
